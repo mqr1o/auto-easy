@@ -31,7 +31,14 @@ Chat commands:
 /autoeasy mode <easy|ez|ez_caps|e_z|custom>
 /autoeasy text <message>  set your own message (switches to Custom)
 /autoeasy preview         show what will be sent
+/autoeasy rgb on | off    rainbow chroma theme instead of gold
 ```
+
+### RGB mode
+
+Click **RGB** in the settings screen to swap gold for a moving rainbow (chroma) that flows across the screen. It runs on its own clock; it does not read Lunar Client's or Badlion's chroma settings.
+
+<p align="center"><img src="docs/settings-rgb.png" width="480" alt="RGB mode"></p>
 
 Settings are saved in `config/autoeasy.json`.
 
@@ -45,6 +52,8 @@ Servers that fake deaths without a real respawn, such as some minigames that swi
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for 26.3 and [Fabric API](https://modrinth.com/mod/fabric-api).
 2. Download `auto-easy-1.0.0.jar` from [Releases](../../releases) and put it in your `mods` folder.
+
+Lunar Client and Badlion Client have not been tested. The mod only needs Fabric and Fabric API, so it can load in any launcher that runs Fabric mods on 26.3.
 
 ## Build
 

@@ -160,12 +160,22 @@ public class AutoEasyClient implements ClientModInitializer {
 									ctx.getSource().sendFeedback(prefix("Will send: §f" + config.message()));
 									return 1;
 								})))
+						.then(literal("rgb")
+								.then(literal("on").executes(ctx -> setRgb(ctx.getSource(), true)))
+								.then(literal("off").executes(ctx -> setRgb(ctx.getSource(), false))))
 						.then(literal("preview").executes(ctx -> {
 							AutoEasyConfig config = AutoEasyConfig.get();
 							ctx.getSource().sendFeedback(prefix((config.enabled ? "§aON" : "§cOFF")
 									+ "§7, will send: §f" + config.message()));
 							return 1;
 						}))));
+	}
+
+	private static int setRgb(net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource source, boolean on) {
+		AutoEasyConfig.get().rgb = on;
+		AutoEasyConfig.save();
+		source.sendFeedback(prefix("RGB mode " + (on ? "§aON" : "§cOFF")));
+		return 1;
 	}
 
 	private static Component prefix(String message) {

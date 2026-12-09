@@ -33,12 +33,12 @@ public class GoldButton extends AbstractButton {
 		boolean hot = isHoveredOrFocused();
 		int x = getX(), y = getY(), w = getWidth(), h = getHeight();
 
-		int fill = isSelected ? (hot ? Theme.SOFT_GOLD : Theme.GOLD) : (hot ? Theme.PANEL_HOVER : Theme.PANEL);
+		int fill = isSelected ? (hot ? Theme.accentSoft(x) : Theme.accent(x)) : (hot ? Theme.PANEL_HOVER : Theme.PANEL);
 		g.fill(x, y, x + w, y + h, fill);
-		g.outline(x, y, w, h, hot ? Theme.SOFT_GOLD : Theme.GOLD);
+		g.outline(x, y, w, h, hot ? Theme.accentSoft(x) : Theme.accent(x));
 
 		var font = Minecraft.getInstance().font;
-		int textColor = isSelected ? Theme.BLACK : (hot ? Theme.SOFT_GOLD : Theme.TEXT);
+		int textColor = isSelected ? Theme.BLACK : (hot ? Theme.accentSoft(x) : Theme.TEXT);
 		int textX = x + (w - font.width(getMessage())) / 2;
 		int textY = y + (h - font.lineHeight) / 2 + 1;
 		// No shadow on gold, it smears dark text.

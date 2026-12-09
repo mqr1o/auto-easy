@@ -31,9 +31,15 @@ public class AutoEasyScreen extends Screen {
 		int inner = PANEL_W - 32;
 
 		// On / off
-		addRenderableWidget(new GoldButton(x, top + 44, inner, 20, toggleLabel(), () -> config.enabled, b -> {
+		addRenderableWidget(new GoldButton(x, top + 44, inner - 76, 20, toggleLabel(), () -> config.enabled, b -> {
 			config.enabled = !config.enabled;
 			b.setMessage(toggleLabel());
+			AutoEasyConfig.save();
+		}));
+
+		// RGB (chroma) theme
+		addRenderableWidget(new GoldButton(x + inner - 70, top + 44, 70, 20, Component.literal("RGB"), () -> config.rgb, b -> {
+			config.rgb = !config.rgb;
 			AutoEasyConfig.save();
 		}));
 
@@ -84,15 +90,15 @@ public class AutoEasyScreen extends Screen {
 
 		// Panel with a double gold frame
 		g.fill(left, top, left + PANEL_W, top + PANEL_H, Theme.PANEL);
-		g.outline(left, top, PANEL_W, PANEL_H, Theme.GOLD);
-		g.outline(left + 3, top + 3, PANEL_W - 6, PANEL_H - 6, 0x66D4AF37);
+		g.outline(left, top, PANEL_W, PANEL_H, Theme.accent(left));
+		g.outline(left + 3, top + 3, PANEL_W - 6, PANEL_H - 6, Theme.accentAlpha(left + 3, 0x66));
 
 		// Text box frame
 		int boxX = left + 16 + 72;
 		int boxW = PANEL_W - 32 - 72;
 		boolean active = AutoEasyConfig.get().mode == Mode.CUSTOM;
 		g.fill(boxX, top + 112, boxX + boxW, top + 132, Theme.BLACK);
-		g.outline(boxX, top + 112, boxW, 20, active ? Theme.SOFT_GOLD : 0xFF6B5A22);
+		g.outline(boxX, top + 112, boxW, 20, active ? Theme.accentSoft(boxX) : Theme.accentAlpha(boxX, 0x80));
 	}
 
 	@Override
@@ -100,11 +106,11 @@ public class AutoEasyScreen extends Screen {
 		super.extractRenderState(g, mouseX, mouseY, partialTick);
 		int cx = left + PANEL_W / 2;
 
-		g.centeredText(font, Component.literal("AUTO EASY").withStyle(s -> s.withBold(true)), cx, top + 12, Theme.GOLD);
+		g.centeredText(font, Component.literal("AUTO EASY").withStyle(s -> s.withBold(true)), cx, top + 12, Theme.accent(cx));
 		g.centeredText(font, "by BALI  ·  Blitz Enterprises", cx, top + 26, Theme.MUTED);
-		g.fill(left + 16, top + 37, left + PANEL_W - 16, top + 38, 0x88D4AF37);
+		g.fill(left + 16, top + 37, left + PANEL_W - 16, top + 38, Theme.accentAlpha(left + 16, 0x88));
 
-		g.text(font, "Message", left + 16, top + 72, Theme.SOFT_GOLD);
+		g.text(font, "Message", left + 16, top + 72, Theme.accentSoft(left + 16));
 
 		AutoEasyConfig config = AutoEasyConfig.get();
 		String preview = config.message();

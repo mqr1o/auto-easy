@@ -38,6 +38,8 @@ public final class AutoEasyConfig {
 	public boolean enabled = true;
 	public Mode mode = Mode.EASY;
 	public String customText = "easy";
+	/** Rainbow (chroma) accents instead of gold in the settings screen. */
+	public boolean rgb = false;
 
 	private static AutoEasyConfig instance = new AutoEasyConfig();
 

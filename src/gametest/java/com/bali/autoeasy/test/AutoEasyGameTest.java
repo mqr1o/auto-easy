@@ -80,6 +80,10 @@ public class AutoEasyGameTest implements FabricClientGameTest {
 			context.setScreen(() -> new AutoEasyScreen(null));
 			context.waitTicks(5);
 			context.takeScreenshot("autoeasy-3-settings");
+			context.runOnClient(mc -> AutoEasyConfig.get().rgb = true);
+			context.waitTicks(5);
+			context.takeScreenshot("autoeasy-4-settings-rgb");
+			context.runOnClient(mc -> AutoEasyConfig.get().rgb = false);
 			context.setScreen(() -> null);
 		}
 		System.out.println("AUTOEASY TEST PASSED: " + chat);
