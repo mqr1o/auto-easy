@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "autoeasy-gametest",
+	"version": "1.0.0",
+	"name": "Auto Easy tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["com.bali.autoeasy.test.AutoEasyGameTest"]
+	},
+	"depends": { "autoeasy": "*" }
+}

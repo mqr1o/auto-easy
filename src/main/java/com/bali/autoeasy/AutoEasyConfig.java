@@ -1,0 +1,81 @@
+package com.bali.autoeasy;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/** Settings saved to config/autoeasy.json. */
+public final class AutoEasyConfig {
+	public enum Mode {
+		EASY("easy"),
+		EZ("ez"),
+		EZ_CAPS("EZ"),
+		E_Z("E Z"),
+		CUSTOM(null);
+
+		private final String text;
+
+		Mode(String text) {
+			this.text = text;
+		}
+
+		/** The preset text, or null for CUSTOM. */
+		public String text() {
+			return text;
+		}
+	}
+
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("autoeasy.json");
+
+	public boolean enabled = true;
+	public Mode mode = Mode.EASY;
+	public String customText = "easy";
+
+	private static AutoEasyConfig instance = new AutoEasyConfig();
+
+	public static AutoEasyConfig get() {
+		return instance;
+	}
+
+	/** The text that will be sent on the next respawn. */
+	public String message() {
+		String text = mode == Mode.CUSTOM || mode == null ? customText : mode.text();
+		if (text == null) return "";
+		return text.replace('\n', ' ').replace('\r', ' ').strip();
+	}
+
+	public static void load() {
+		if (Files.exists(FILE)) {
+			try (Reader reader = Files.newBufferedReader(FILE, StandardCharsets.UTF_8)) {
+				AutoEasyConfig loaded = GSON.fromJson(reader, AutoEasyConfig.class);
+				if (loaded != null) {
+					if (loaded.mode == null) loaded.mode = Mode.EASY;
+					if (loaded.customText == null) loaded.customText = "";
+					instance = loaded;
+				}
+			} catch (Exception e) {
+				AutoEasyClient.LOGGER.warn("Could not read {}, using defaults", FILE, e);
+			}
+		}
+		save();
+	}
+
+	public static void save() {
+		try {
+			Files.createDirectories(FILE.getParent());
+			try (Writer writer = Files.newBufferedWriter(FILE, StandardCharsets.UTF_8)) {
+				GSON.toJson(instance, writer);
+			}
+		} catch (IOException e) {
+			AutoEasyClient.LOGGER.warn("Could not save {}", FILE, e);
+		}
+	}
+}
