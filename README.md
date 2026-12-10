@@ -51,9 +51,23 @@ Servers that fake deaths without a real respawn, such as some minigames that swi
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for 26.3 and [Fabric API](https://modrinth.com/mod/fabric-api).
-2. Download `auto-easy-1.0.0.jar` from [Releases](../../releases) and put it in your `mods` folder.
+2. Download the latest `auto-easy-*.jar` from [Releases](../../releases) and put it in your `mods` folder.
 
-Lunar Client and Badlion Client have not been tested. The mod only needs Fabric and Fabric API, so it can load in any launcher that runs Fabric mods on 26.3.
+### Lunar Client
+
+Lunar loads your own Fabric mods on 1.16.5 and newer through its Fabric add-on, and it already bundles Fabric API ([Lunar's guide](https://www.lunarclient.com/news/how-to-add-your-own-mods-to-lunar-client)):
+
+1. In the Lunar launcher, click the version button on the left and pick **26.3**.
+2. Press the button at the bottom right, then open **Mods** at the top.
+3. Drag `auto-easy-*.jar` into the window and launch.
+
+### Badlion Client
+
+Badlion does not load outside Fabric or Forge mods and does not offer 26.x, so Auto Easy cannot run there. Badlion's own AutoGG mod is the closest built-in option.
+
+### Forge / NeoForge
+
+Not yet. This jar is Fabric only.
 
 ## Build
 
