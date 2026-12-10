@@ -2,7 +2,21 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+// Pick the Minecraft version with -Pmc=26.4 (default 26.3).
+def mcTargets = [
+	'26.3': [fabricApi: '0.169.0+26.3', range: '~26.3'],
+	'26.4': [fabricApi: '0.169.3+26.4', range: '~26.4'],
+]
+def mc = providers.gradleProperty('mc').getOrElse(project.minecraft_version)
+def target = mcTargets[mc]
+if (target == null) throw new GradleException("Unknown -Pmc=${mc}; known: ${mcTargets.keySet()}")
+version = "${project.mod_version}+mc${mc}"
+
 repositories {
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/releases/'
+	}
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -28,19 +42,22 @@ fabricApi {
 
 dependencies {
 	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${mc}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${target.fabricApi}"
+
+	// Mod Menu (bundled with Lunar Client) shows a settings button when it is installed.
+	compileOnly("com.terraformersmc:modmenu:22.0.0-rc.1") { transitive = false }
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
+	def props = [version: project.mod_version, minecraft_range: target.range]
+	inputs.properties props
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand props
 	}
 }
 

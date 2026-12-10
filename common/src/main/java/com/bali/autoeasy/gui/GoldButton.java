@@ -27,10 +27,19 @@ public class GoldButton extends AbstractButton {
 		onPress.accept(this);
 	}
 
-	@Override
+	// Minecraft 26.3 passes the mouse position here; 26.4 does not. No @Override, so the
+	// same code compiles against both and each version calls the one it knows.
 	protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+		draw(g);
+	}
+
+	protected void extractContents(GuiGraphicsExtractor g) {
+		draw(g);
+	}
+
+	private void draw(GuiGraphicsExtractor g) {
 		boolean isSelected = selected.getAsBoolean();
-		boolean hot = isHoveredOrFocused();
+		boolean hot = isHovered() || isFocused();
 		int x = getX(), y = getY(), w = getWidth(), h = getHeight();
 
 		int fill = isSelected ? (hot ? Theme.accentSoft(x) : Theme.accent(x)) : (hot ? Theme.PANEL_HOVER : Theme.PANEL);

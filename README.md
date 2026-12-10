@@ -3,7 +3,7 @@
 <h1 align="center">Auto Easy</h1>
 <p align="center"><b>by BALI</b> · Blitz Enterprises</p>
 
-A mod for Minecraft Java **26.3** (Fabric, NeoForge and Forge) that types **easy** in chat the moment you respawn. It works when you click **Respawn** and when the server respawns you automatically.
+A mod for Minecraft Java **26.3 and 26.4** (Fabric; NeoForge and Forge on 26.3) that types **easy** in chat the moment you respawn. It works when you click **Respawn** and when the server respawns you automatically.
 
 <p align="center"><img src="docs/settings.png" width="640" alt="Black and gold settings screen"></p>
 
@@ -21,7 +21,7 @@ Custom text that starts with `/` runs as a command instead of a chat message.
 
 ## Settings
 
-Press **B** in game, or type `/autoeasy`, to open the black and gold settings screen. You can change the key under Options → Controls → Key Binds → *Auto Easy by BALI*.
+Press **B** in game, type `/autoeasy`, or click the settings button next to Auto Easy in **Mod Menu** (Lunar Client includes Mod Menu) to open the black and gold settings screen. You can change the key under Options → Controls → Key Binds → *Auto Easy by BALI*.
 
 Chat commands:
 
@@ -54,7 +54,8 @@ Pick the jar for your mod loader from [Releases](../../releases) and put it in y
 
 | Loader | Jar | Also needs |
 |---|---|---|
-| Fabric | `auto-easy-<version>-fabric.jar` | [Fabric API](https://modrinth.com/mod/fabric-api) |
+| Fabric 26.3 | `auto-easy-<version>+mc26.3.jar` | [Fabric API](https://modrinth.com/mod/fabric-api) |
+| Fabric 26.4 | `auto-easy-<version>+mc26.4.jar` | [Fabric API](https://modrinth.com/mod/fabric-api) |
 | NeoForge 26.3 | `auto-easy-<version>-neoforge.jar` | nothing |
 | Forge 26.3 (66.1+) | `auto-easy-<version>-forge.jar` | nothing |
 
@@ -64,7 +65,7 @@ On NeoForge and Forge you can also open the settings from the Mods list (**Confi
 
 Lunar loads your own Fabric mods on 1.16.5 and newer through its Fabric add-on, and it already bundles Fabric API ([Lunar's guide](https://www.lunarclient.com/news/how-to-add-your-own-mods-to-lunar-client)):
 
-1. In the Lunar launcher, click the version button on the left and pick **26.3**.
+1. In the Lunar launcher, click the version button on the left and pick your version (26.3 or 26.4), and use the matching jar.
 2. Press the button at the bottom right, then open **Mods** at the top.
 3. Drag `auto-easy-*.jar` into the window and launch.
 
@@ -79,7 +80,8 @@ Badlion does not load outside Fabric or Forge mods and does not offer 26.x, so A
 Needs Java 25. The shared code (respawn logic, settings, screen) is in `common/`; each loader has a small entry point.
 
 ```
-./gradlew build                          # Fabric jar in build/libs
+./gradlew build                          # Fabric 26.3 jar in build/libs
+./gradlew build -Pmc=26.4                # Fabric 26.4 jar
 ./gradlew runClientGameTest              # Fabric in-game test: dies, respawns, checks chat
 (cd neoforge && ./gradlew build)         # NeoForge jar in neoforge/build/libs
 (cd forge && ./gradlew build)            # Forge jar in forge/build/libs

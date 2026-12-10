@@ -84,8 +84,16 @@ public class AutoEasyScreen extends Screen {
 		return Component.literal(AutoEasyConfig.get().enabled ? "Auto Easy: ON" : "Auto Easy: OFF");
 	}
 
-	@Override
+	// 26.3 passes the mouse position; 26.4 does not. No @Override so both compile.
 	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+		drawBackground(g);
+	}
+
+	public void extractBackground(GuiGraphicsExtractor g) {
+		drawBackground(g);
+	}
+
+	private void drawBackground(GuiGraphicsExtractor g) {
 		g.fill(0, 0, width, height, Theme.BACKGROUND);
 
 		// Panel with a double gold frame
@@ -99,11 +107,12 @@ public class AutoEasyScreen extends Screen {
 		boolean active = AutoEasyConfig.get().mode == Mode.CUSTOM;
 		g.fill(boxX, top + 112, boxX + boxW, top + 132, Theme.BLACK);
 		g.outline(boxX, top + 112, boxW, 20, active ? Theme.accentSoft(boxX) : Theme.accentAlpha(boxX, 0x80));
+
+		drawText(g);
 	}
 
-	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(g, mouseX, mouseY, partialTick);
+	/** Title, labels and preview. Drawn with the background; none of it sits under a button. */
+	private void drawText(GuiGraphicsExtractor g) {
 		int cx = left + PANEL_W / 2;
 
 		g.centeredText(font, Component.literal("AUTO EASY").withStyle(s -> s.withBold(true)), cx, top + 12, Theme.accent(cx));

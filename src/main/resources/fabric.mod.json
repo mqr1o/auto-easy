@@ -13,12 +13,13 @@
 	"icon": "assets/autoeasy/icon.png",
 	"environment": "client",
 	"entrypoints": {
-		"client": ["com.bali.autoeasy.fabric.AutoEasyFabric"]
+		"client": ["com.bali.autoeasy.fabric.AutoEasyFabric"],
+		"modmenu": ["com.bali.autoeasy.fabric.AutoEasyModMenu"]
 	},
 	"mixins": ["autoeasy.mixins.json"],
 	"depends": {
 		"fabricloader": ">=0.16.0",
-		"minecraft": "~26.3",
+		"minecraft": "${minecraft_range}",
 		"java": ">=25",
 		"fabric-api": "*"
 	}
