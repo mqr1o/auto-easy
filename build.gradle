@@ -10,6 +10,12 @@ repositories {
 	// for more information about repositories.
 }
 
+// Code shared with the NeoForge and Forge versions lives in common/.
+sourceSets.main {
+	java.srcDir 'common/src/main/java'
+	resources.srcDir 'common/src/main/resources'
+}
+
 fabricApi {
 	// Automated in-game tests: ./gradlew runClientGameTest
 	configureTests {
@@ -17,7 +23,6 @@ fabricApi {
 		modId = "autoeasy-gametest"
 		enableGameTests = false
 		enableClientGameTests = true
-		eula = true
 	}
 }
 

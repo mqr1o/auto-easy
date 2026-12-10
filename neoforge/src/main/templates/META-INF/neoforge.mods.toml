@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="${mod_license}"
+issueTrackerURL="https://github.com/mqr1o/auto-easy/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="BALI"
+displayURL="https://github.com/mqr1o/auto-easy"
+iconFile="assets/autoeasy/icon.png"
+description='''
+Types "easy" (or your own text) in chat the moment you respawn. Black and gold settings with /autoeasy or the B key.
+'''
+
+[[mixins]]
+config="autoeasy.mixins.json"
+
+[[dependencies.${mod_id}]]
+	modId="neoforge"
+	type="required"
+	versionRange="[${neo_version},)"
+	ordering="NONE"
+	side="CLIENT"
+
+[[dependencies.${mod_id}]]
+	modId="minecraft"
+	type="required"
+	versionRange="${minecraft_version_range}"
+	ordering="NONE"
+	side="CLIENT"

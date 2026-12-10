@@ -2,7 +2,6 @@ package com.bali.autoeasy;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -33,7 +32,7 @@ public final class AutoEasyConfig {
 	}
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("autoeasy.json");
+	private static Path file;
 
 	public boolean enabled = true;
 	public Mode mode = Mode.EASY;
@@ -54,9 +53,11 @@ public final class AutoEasyConfig {
 		return text.replace('\n', ' ').replace('\r', ' ').strip();
 	}
 
-	public static void load() {
-		if (Files.exists(FILE)) {
-			try (Reader reader = Files.newBufferedReader(FILE, StandardCharsets.UTF_8)) {
+	/** Loads settings from the loader's config folder. Each loader calls this once at startup. */
+	public static void load(Path configDir) {
+		file = configDir.resolve("autoeasy.json");
+		if (Files.exists(file)) {
+			try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
 				AutoEasyConfig loaded = GSON.fromJson(reader, AutoEasyConfig.class);
 				if (loaded != null) {
 					if (loaded.mode == null) loaded.mode = Mode.EASY;
@@ -64,20 +65,21 @@ public final class AutoEasyConfig {
 					instance = loaded;
 				}
 			} catch (Exception e) {
-				AutoEasyClient.LOGGER.warn("Could not read {}, using defaults", FILE, e);
+				AutoEasy.LOGGER.warn("Could not read {}, using defaults", file, e);
 			}
 		}
 		save();
 	}
 
 	public static void save() {
+		if (file == null) return;
 		try {
-			Files.createDirectories(FILE.getParent());
-			try (Writer writer = Files.newBufferedWriter(FILE, StandardCharsets.UTF_8)) {
+			Files.createDirectories(file.getParent());
+			try (Writer writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
 				GSON.toJson(instance, writer);
 			}
 		} catch (IOException e) {
-			AutoEasyClient.LOGGER.warn("Could not save {}", FILE, e);
+			AutoEasy.LOGGER.warn("Could not save {}", file, e);
 		}
 	}
 }

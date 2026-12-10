@@ -13,7 +13,7 @@
 	"icon": "assets/autoeasy/icon.png",
 	"environment": "client",
 	"entrypoints": {
-		"client": ["com.bali.autoeasy.AutoEasyClient"]
+		"client": ["com.bali.autoeasy.fabric.AutoEasyFabric"]
 	},
 	"mixins": ["autoeasy.mixins.json"],
 	"depends": {

@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+issueTrackerURL="https://github.com/mqr1o/auto-easy/issues"
+clientSideOnly=true
+
+[[mods]]
+modId="autoeasy"
+version="1.0.1"
+displayName="Auto Easy by BALI"
+authors="BALI"
+displayURL="https://github.com/mqr1o/auto-easy"
+logoFile="assets/autoeasy/icon.png"
+description='''
+Types "easy" (or your own text) in chat the moment you respawn. Black and gold settings with /autoeasy or the B key.
+'''
+
+[[dependencies.autoeasy]]
+	modId="forge"
+	mandatory=true
+	versionRange="[66,)"
+	ordering="NONE"
+	side="CLIENT"
+
+[[dependencies.autoeasy]]
+	modId="minecraft"
+	mandatory=true
+	versionRange="[26.3,26.4)"
+	ordering="NONE"
+	side="CLIENT"

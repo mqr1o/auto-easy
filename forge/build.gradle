@@ -1,0 +1,67 @@
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+version = '1.0.1+forge'
+group = 'com.bali.autoeasy'
+
+base {
+	archivesName = 'auto-easy'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// Shared Auto Easy code
+sourceSets.main {
+	java.srcDir '../common/src/main/java'
+	resources.srcDir '../common/src/main/resources'
+}
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+			// Dev runs use class folders, so the jar manifest's MixinConfigs is not seen.
+			args '--mixin.config', 'autoeasy.forge.mixins.json'
+			// macOS needs the game window on the first thread.
+			if (System.getProperty('os.name').toLowerCase().contains('mac')) {
+				jvmArgs '-XstartOnFirstThread'
+			}
+		}
+		register('client') {
+			// ./gradlew runClient -PautoEasyTest joins a test world (run/saves/AutoEasyTest)
+			// whose data pack kills you every 5 seconds.
+			if (providers.gradleProperty('autoEasyTest').isPresent()) {
+				args '--quickPlaySingleplayer', 'AutoEasyTest'
+			}
+		}
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.1.11')
+	annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
+
+// Forge's Mixin does not know JAVA_25, so Forge uses its own config (autoeasy.forge.mixins.json).
+processResources {
+	exclude 'autoeasy.mixins.json'
+}
+
+jar {
+	manifest {
+		attributes('MixinConfigs': 'autoeasy.forge.mixins.json')
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}

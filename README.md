@@ -3,7 +3,7 @@
 <h1 align="center">Auto Easy</h1>
 <p align="center"><b>by BALI</b> · Blitz Enterprises</p>
 
-A Fabric mod for Minecraft Java **26.3** that types **easy** in chat the moment you respawn. It works when you click **Respawn** and when the server respawns you automatically.
+A mod for Minecraft Java **26.3** (Fabric, NeoForge and Forge) that types **easy** in chat the moment you respawn. It works when you click **Respawn** and when the server respawns you automatically.
 
 <p align="center"><img src="docs/settings.png" width="640" alt="Black and gold settings screen"></p>
 
@@ -50,8 +50,15 @@ Servers that fake deaths without a real respawn, such as some minigames that swi
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for 26.3 and [Fabric API](https://modrinth.com/mod/fabric-api).
-2. Download the latest `auto-easy-*.jar` from [Releases](../../releases) and put it in your `mods` folder.
+Pick the jar for your mod loader from [Releases](../../releases) and put it in your `mods` folder:
+
+| Loader | Jar | Also needs |
+|---|---|---|
+| Fabric | `auto-easy-<version>-fabric.jar` | [Fabric API](https://modrinth.com/mod/fabric-api) |
+| NeoForge 26.3 | `auto-easy-<version>-neoforge.jar` | nothing |
+| Forge 26.3 (66.1+) | `auto-easy-<version>-forge.jar` | nothing |
+
+On NeoForge and Forge you can also open the settings from the Mods list (**Config** button).
 
 ### Lunar Client
 
@@ -65,18 +72,20 @@ Lunar loads your own Fabric mods on 1.16.5 and newer through its Fabric add-on, 
 
 Badlion does not load outside Fabric or Forge mods and does not offer 26.x, so Auto Easy cannot run there. Badlion's own AutoGG mod is the closest built-in option.
 
-### Forge / NeoForge
 
-Not yet. This jar is Fabric only.
 
 ## Build
 
-Needs Java 25.
+Needs Java 25. The shared code (respawn logic, settings, screen) is in `common/`; each loader has a small entry point.
 
 ```
-./gradlew build                # jar in build/libs
-./gradlew runClientGameTest    # in-game test: dies, respawns, checks chat
+./gradlew build                          # Fabric jar in build/libs
+./gradlew runClientGameTest              # Fabric in-game test: dies, respawns, checks chat
+(cd neoforge && ./gradlew build)         # NeoForge jar in neoforge/build/libs
+(cd forge && ./gradlew build)            # Forge jar in forge/build/libs
 ```
+
+NeoForge and Forge have a test run too (`runTestClient` / `runClient -PautoEasyTest`). It loads a world named `AutoEasyTest` from their `run/saves` folder; give that world a data pack that kills the player every few seconds and check the log for `<Player> easy`.
 
 <p align="center"><img src="docs/chat.png" width="480" alt="easy sent in chat after respawning"></p>
 

@@ -1,6 +1,6 @@
 package com.bali.autoeasy.mixin;
 
-import com.bali.autoeasy.AutoEasyClient;
+import com.bali.autoeasy.AutoEasy;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket;
 import net.minecraft.network.protocol.game.ClientboundRespawnPacket;
@@ -14,12 +14,12 @@ public class ClientPacketListenerMixin {
 	/** The server only sends this packet to the player who died. */
 	@Inject(method = "handlePlayerCombatKill", at = @At("TAIL"))
 	private void autoeasy$onDeath(ClientboundPlayerCombatKillPacket packet, CallbackInfo ci) {
-		AutoEasyClient.onDeath();
+		AutoEasy.onDeath();
 	}
 
 	/** Runs after you click Respawn or the server respawns you automatically. */
 	@Inject(method = "handleRespawn", at = @At("TAIL"))
 	private void autoeasy$onRespawn(ClientboundRespawnPacket packet, CallbackInfo ci) {
-		AutoEasyClient.onRespawn();
+		AutoEasy.onRespawn();
 	}
 }
